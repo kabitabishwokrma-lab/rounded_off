@@ -1,0 +1,4 @@
+{
+  "allow_mps_cpu_fallback": false,
+  "require_matched_generation_device": true
+}

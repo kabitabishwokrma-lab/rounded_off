@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "instruments": {
+    "madal": {
+      "name": "Madal",
+      "group": "Nepali",
+      "melodic": false
+    },
+    "basuri": {
+      "name": "Basuri",
+      "group": "Nepali",
+      "melodic": true
+    },
+    "sarangi": {
+      "name": "Sarangi",
+      "group": "Nepali",
+      "melodic": true
+    },
+    "western_drum": {
+      "name": "Snare drum",
+      "group": "Western",
+      "melodic": false
+    },
+    "western_flute": {
+      "name": "Western concert flute",
+      "group": "Western",
+      "melodic": true
+    },
+    "violin": {
+      "name": "Violin",
+      "group": "Western",
+      "melodic": true
+    }
+  },
+  "pairs": [
+    [
+      "madal",
+      "western_drum"
+    ],
+    [
+      "basuri",
+      "western_flute"
+    ],
+    [
+      "sarangi",
+      "violin"
+    ]
+  ],
+  "seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004
+  ],
+  "duration_sec": 20,
+  "reference_targets": {
+    "train": 3,
+    "evaluation": 2
+  },
+  "audio": {
+    "sample_rate": 32000,
+    "channels": 1,
+    "subtype": "PCM_16",
+    "min_rms": 0.001,
+    "max_clipped_fraction": 0.001,
+    "clipping_level": 0.999,
+    "peak_ceiling": 0.95
+  },
+  "generation": {
+    "do_sample": true,
+    "top_k": 250,
+    "top_p": 1.0,
+    "temperature": 1.0,
+    "guidance_scale": 3.0
+  },
+  "lora": {
+    "r": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "learning_rate": 0.0001,
+    "batch_size": 1,
+    "gradient_accumulation": 4,
+    "epochs": 3,
+    "training_duration_sec": 2.0,
+    "seed": 2026,
+    "gradient_checkpointing": true,
+    "precision": "float32",
+    "target_projections": [
+      "q_proj",
+      "v_proj"
+    ],
+    "max_grad_norm": 1.0
+  },
+  "evaluation": {
+    "fmin_hz": 65.406,
+    "fmax_hz": 2093.005,
+    "minimum_voiced_fraction": 0.1,
+    "pitch_sample_rate": 16000,
+    "competitor_scores": true,
+    "minimum_test_pairs": 5,
+    "clap_audio_pooling": "mean_unit_nonoverlapping_10s_windows"
+  },
+  "study": {
+    "selection_seed": 3041,
+    "pairs_per_instrument": 3,
+    "approved": true,
+    "enabled": false,
+    "collection_complete": true
+  },
+  "paths": {
+    "raw": "data/raw",
+    "metadata": "data/metadata",
+    "processed": "data/processed",
+    "outputs": "outputs",
+    "adapter": "checkpoints/lora_adapter",
+    "listening": "listening"
+  }
+}

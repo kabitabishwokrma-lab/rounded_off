@@ -1,0 +1,35 @@
+# Single environment for all Jupyter notebooks and the Streamlit application.
+# Use 64-bit Python 3.11 or 3.12. Python 3.14 is outside this pinned stack.
+# Prefer prebuilt scientific wheels instead of attempting local compiler builds.
+--only-binary=numpy,scipy,pandas,torch,pyarrow
+
+# One platform-specific choice inside this file; pip selects it automatically.
+torch==2.2.2; sys_platform == "darwin" and platform_machine == "x86_64"
+torch==2.5.1; sys_platform != "darwin" or platform_machine != "x86_64"
+
+# Research models and adaptation.
+transformers==4.47.1
+peft==0.14.0
+accelerate==1.2.1
+huggingface-hub==0.27.1
+safetensors==0.4.5
+sentencepiece==0.2.0
+
+# Audio, data and plots.
+librosa==0.10.2.post1
+soundfile==0.12.1
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.14.1
+matplotlib==3.9.3
+pyyaml==6.0.2
+tqdm==4.67.1
+packaging==24.2
+
+# Jupyter and the required application share this same environment.
+jupyter==1.1.1
+nbformat==5.10.4
+ipykernel==6.29.5
+streamlit==1.41.1
+# Pin Streamlit's table dependency to retain compatibility with NumPy 1.26.
+pyarrow==18.1.0

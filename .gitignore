@@ -1,0 +1,83 @@
+# Virtual environments
+.venv*/
+venv/
+env/
+
+# Python and Jupyter caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+**/.cache/
+
+# Build files
+build/
+dist/
+*.egg-info/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.vscode/
+.idea/
+
+# Operating-system files
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Audio and video
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.m4a
+*.aac
+*.aiff
+*.mp4
+*.webm
+
+# Model weights
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Datasets and checkpoints
+data/raw/**
+data/processed/**
+checkpoints/**
+
+# Training state and generated demo files
+outputs/training/**
+outputs/evaluation/cache/
+outputs/demo/
+
+# Participant data and assignments
+listening/responses/
+
+# Local run metadata
+outputs/provenance/
+outputs/**/run_metadata.json
+data/metadata/preparation/
+listening/preparation/
+
+# Temporary files and archives
+*.tmp
+*.log
+*.zip
+*.whl
+
+# Preserve empty project directories
+!data/raw/**/
+!data/processed/**/
+!checkpoints/**/
+!outputs/training/**/
+!**/.gitkeep

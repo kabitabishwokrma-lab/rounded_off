@@ -1,0 +1,32 @@
+{
+  "madal": {
+    "P1": "Solo Nepali madal drum.",
+    "P2": "Solo Nepali madal, a double-headed hand drum, alternating hand strikes with contrasting bass and treble tones.",
+    "evaluation_caption": "A solo performance on a Nepali madal drum"
+  },
+  "basuri": {
+    "P1": "Solo Nepali basuri flute.",
+    "P2": "Solo Nepali bamboo basuri flute, breathy sustained notes and flowing folk-style melodic phrases.",
+    "evaluation_caption": "A solo performance on a Nepali bamboo basuri flute"
+  },
+  "sarangi": {
+    "P1": "Solo Nepali sarangi.",
+    "P2": "Solo Nepali sarangi, a bowed string instrument with expressive sustained notes and sliding melodic ornaments.",
+    "evaluation_caption": "A solo performance on a Nepali sarangi"
+  },
+  "western_drum": {
+    "P1": "Solo snare drum.",
+    "P2": "Solo Western snare drum, alternating stick strikes with crisp attacks and a rattling snare tone.",
+    "evaluation_caption": "A solo performance on a Western snare drum"
+  },
+  "western_flute": {
+    "P1": "Solo Western concert flute.",
+    "P2": "Solo Western concert flute, breath-driven sustained notes and flowing melodic phrases.",
+    "evaluation_caption": "A solo performance on a Western concert flute"
+  },
+  "violin": {
+    "P1": "Solo Western violin.",
+    "P2": "Solo Western violin, bowed string instrument with expressive sustained notes and melodic ornaments.",
+    "evaluation_caption": "A solo performance on a Western violin"
+  }
+}

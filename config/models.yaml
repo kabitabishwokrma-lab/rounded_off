@@ -1,0 +1,10 @@
+{
+  "clap": {
+    "id": "laion/larger_clap_music_and_speech",
+    "revision": "195c3a3e68faebb3e2088b9a79e79b43ddbda76b"
+  },
+  "musicgen": {
+    "id": "facebook/musicgen-medium",
+    "revision": "d3bd7b00761b78ad7a8a05145ee31e7832e9916c"
+  }
+}

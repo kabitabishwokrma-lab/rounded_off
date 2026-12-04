@@ -1,0 +1,16 @@
+filename,source_url,split,dataset_split,license_or_consent,allowed_use
+data/raw/basuri/1.wav,https://commons.wikimedia.org/wiki/File:बाँसुरीको_धुन_Basuri.ogg,00:00.000-03:56.547,train,CC0 1.0; Learnerktm; https://creativecommons.org/publicdomain/zero/1.0/; recording split and excerpted,train;private_playback
+data/raw/basuri/2.wav,https://www.youtube.com/watch?v=aI9Nydnxi1A,,train,User-confirmed permission for project use on 2026-11-29; specific licence not supplied,train;private_playback
+data/raw/basuri/3.wav,https://www.youtube.com/watch?v=T8Chf-tMgYg,,evaluation,User-confirmed permission for project use on 2026-11-29; specific licence not supplied,evaluation;private_playback
+data/raw/basuri/4.wav,https://www.youtube.com/watch?v=5h6tv4iMcoU,,evaluation,User-confirmed permission for project use on 2026-11-29; specific licence not supplied,evaluation;private_playback
+data/raw/basuri/5.wav,https://commons.wikimedia.org/wiki/File:बाँसुरीको_धुन_Basuri.ogg,03:56.547-07:53.093,train,CC0 1.0; Learnerktm; https://creativecommons.org/publicdomain/zero/1.0/; recording split and excerpted,train;private_playback
+data/raw/madal/1.wav,https://soundcloud.com/aparmita/madal-hi,,train,User-confirmed permission for project training (2026-11-29); specific licence not supplied,train
+data/raw/madal/2.wav,https://pixabay.com/sound-effects/musical-maadal-nepali-instrument-85-bpm-325116/,,train,Pixabay Content License; ETHNICsoundscapes; https://pixabay.com/service/terms/,train;private_playback
+data/raw/madal/3.wav,https://pixabay.com/sound-effects/musical-maadal-general-00-64334/,,train,Pixabay Content License; pbimal (Freesound) via freesound_community; https://pixabay.com/service/terms/,train;private_playback
+data/raw/madal/4.wav,https://www.youtube.com/watch?v=5mydlkNseAo,,evaluation,User-confirmed permission for project use on 2026-11-29; specific licence not supplied,evaluation;private_playback
+data/raw/madal/5.wav,https://www.youtube.com/watch?v=5G6NtfK3R2k,,evaluation,User-confirmed permission for project use on 2026-11-29; specific licence not supplied,evaluation;private_playback
+data/raw/sarangi/1.wav,https://commons.wikimedia.org/wiki/File:Sarangi_Music_by_Balaram_Gandarbha.ogg,,train,CC BY-SA 3.0; Krish Dulal (recording); Balaram Gandarbha (performance); https://creativecommons.org/licenses/by-sa/3.0/; recording excerpted,train;private_playback
+data/raw/sarangi/2.wav,https://www.youtube.com/watch?v=iIFBn9ngQHY,,train,User-confirmed permission for project use on 2026-11-29; specific licence not supplied,train;private_playback
+data/raw/sarangi/3.wav,https://www.youtube.com/watch?v=Z9HYJ7n7Zl8,,train,User-confirmed permission for project use on 2026-11-29; specific licence not supplied,train;private_playback
+data/raw/sarangi/4.wav,https://www.youtube.com/watch?v=xL9shy1VZww,,evaluation,User-confirmed permission for project use on 2026-11-29; specific licence not supplied,evaluation;private_playback
+data/raw/sarangi/5.wav,https://www.youtube.com/watch?v=xjGeSuTRjSg,,evaluation,User-confirmed permission for project use on 2026-11-29; specific licence not supplied,evaluation;private_playback
