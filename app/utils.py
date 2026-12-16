@@ -20,7 +20,7 @@ PAIR_COLUMNS = "pair_id,instrument,baseline_clip_id,adapted_clip_id,baseline_pat
     ","
 )
 
-
+# Validate file paths to prevent directory traversal and ensure cross-platform compatibility.
 def safe_path(root, relative, must_exist=False):
     from pathlib import PureWindowsPath
 
@@ -60,7 +60,7 @@ def safe_path(root, relative, must_exist=False):
         raise FileNotFoundError("Asset is unavailable: " + raw)
     return p
 
-
+# Generate a SHA-256 checksum to verify file integrity.
 def sha256(path):
     h = hashlib.sha256()
     with Path(path).open("rb") as f:
@@ -157,7 +157,7 @@ def can_play(root, exp, row, public=False):
         )
     return row.get("condition") in {"baseline", "adapted"}
 
-
+# Collect and validate available audio files before allowing playback.
 def assets(root, exp, public=False):
     rows = []
     warnings = []
@@ -213,6 +213,7 @@ def assets(root, exp, public=False):
     ), warnings
 
 
+# Ensure listening study pairs are unique and balanced across instruments.
 def validate_pairs(pairs):
     if set(PAIR_COLUMNS) - set(pairs) or pairs.empty:
         raise ValueError("No study pairs available; run notebook 07")
@@ -275,7 +276,7 @@ def atomic_create(path, payload):
             os.unlink(tmp)
         lock.rmdir()
 
-
+# Randomise audio presentation order while maintaining consistent participant assignments.
 def assignment(root, exp, pairs, code):
     if not valid_code(code):
         raise ValueError("Use your 12-character study code")
@@ -350,7 +351,7 @@ def validate_assignment(mapping, pairs):
         ):
             raise ValueError("Assignment path mismatch")
 
-
+# Validate participant consent, ratings and responses before saving.
 def validate_response(row, mapping):
     if set(RESPONSE_COLUMNS) - set(row):
         raise ValueError("Incomplete response")
@@ -396,7 +397,7 @@ def submit_response(root, exp, row, mapping):
     atomic_create(path, {k: row[k] for k in RESPONSE_COLUMNS})
     return path
 
-
+# Load validated participant responses and detect duplicate or invalid records.
 def read_responses(root, exp, pairs):
     folder = safe_path(root, Path(exp["paths"]["listening"]) / "responses")
     rows = []

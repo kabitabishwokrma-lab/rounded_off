@@ -12,6 +12,7 @@ from uuid import uuid4
 import streamlit as st
 
 
+# Reuse required notebook functions without running the experiment cells.
 def notebook_functions(root):
     """Reuse tagged definitions; never execute notebook experiment cells."""
     scope = {"ROOT": Path(root), "Path": Path, "json": json, "os": os}
@@ -33,6 +34,7 @@ def notebook_functions(root):
     return scope
 
 
+# Verify that the trained LoRA adapter is complete and compatible with the current configuration.
 def adapter_details(root, exp, models, config_hash):
     folder = Path(root) / exp["paths"]["adapter"]
     required = [
@@ -53,7 +55,7 @@ def adapter_details(root, exp, models, config_hash):
         )
     return meta
 
-
+# Cache the MusicGen model to avoid repeated loading across Streamlit sessions.
 @st.cache_resource(show_spinner=False, max_entries=1)
 def load_generator(
     root_text, config_hash, adapter_hash, adapter_config_hash, implementation_hash
@@ -79,6 +81,7 @@ def load_generator(
         raise
     return {"scope": scope, "processor": processor, "model": model, "lock": Lock()}
 
+# Validate the user prompt and seed before generating audio.
 
 def validate_request(prompt, seed):
     if not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 500:
@@ -87,6 +90,7 @@ def validate_request(prompt, seed):
         raise ValueError("The seed must be an integer from 0 to 4294967295.")
     return prompt.strip()
 
+# Save generated audio and its metadata separately from the research experiment outputs.
 
 def save_demo(
     root, exp, models, config_hash, meta, bundle, prompt, seed, y, sr, levels
@@ -121,6 +125,7 @@ def save_demo(
         raise
     return {"path": str(path), "metadata": metadata}
 
+# Manage audio generation, playback permissions and quality checks using the trained adapter.
 
 def generate_demo(root, prompt, seed):
     prompt = validate_request(prompt, seed)
@@ -180,6 +185,7 @@ def generate_demo(root, prompt, seed):
     finally:
         bundle["lock"].release()
 
+# Provide the Streamlit interface for audio generation, playback and download.
 
 def render_generation(root, exp):
     st.title("Generate audio")
