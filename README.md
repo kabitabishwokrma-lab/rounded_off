@@ -61,7 +61,51 @@ rounded-off/
     provenance/
 ```
 
-Audio, weights and output files are supplied separately or created when the corresponding stage runs.
+### Directory and file descriptions
+
+| Folder or file | Description |
+| --- | --- |
+| `README.md` | Project overview, installation instructions and reproduction guide. |
+| `requirements.txt` | Python packages required to execute the notebooks and application. |
+| `.gitignore` | Excludes virtual environments, caches, restricted recordings and other files unsuitable for GitHub. |
+| `app/` | Contains the Streamlit application and supporting Python modules. |
+| `app/streamlit_app.py` | Main application interface for audio exploration, generation, listening studies and results. |
+| `app/utils.py` | Supporting utility functions used by the application. |
+| `app/generation.py` | Handles model loading and audio generation using MusicGen and the LoRA adapter. |
+| `config/experiment.yaml` | Defines experimental settings, training parameters, random seeds and study settings. |
+| `config/models.yaml` | Stores model identifiers and revisions used in the experiment. |
+| `config/prompts.yaml` | Contains generation prompts and evaluation captions for each instrument. |
+| `config/runtime.yaml` | Contains runtime and computational environment settings. |
+| `notebooks/` | Contains eight Jupyter notebooks covering reference preparation, generation, training, evaluation and listening study analysis. |
+| `data/raw/` | Original authorised recordings of madal, basuri and sarangi. |
+| `data/processed/train/` | Prepared audio clips used for LoRA training. |
+| `data/processed/evaluation/` | Held-out reference clips used for evaluation. |
+| `data/metadata/` | Source information, recording permissions and dataset manifests. |
+| `checkpoints/lora_adapter/` | Trained LoRA adapter weights, configuration and training metadata. |
+| `listening/study_pairs.csv` | Actual matched audio pairs selected for the listening study. |
+| `listening/responses/` | Participant response records and calculated participant averages. |
+| `listening/responses/.assignments/` | Participant-specific pair order and A/B audio assignments. |
+
+### Output directories
+
+| Directory | Contents |
+| --- | --- |
+| `outputs/baseline/` | Audio clips generated using the original MusicGen-medium model. |
+| `outputs/adapted/` | Audio clips generated using the trained LoRA adapter. |
+| `outputs/training/` | Training logs, loss values and resumable training state. |
+| `outputs/evaluation/` | CLAP scores, acoustic features and reference-distance measurements. |
+| `outputs/analysis/` | Statistical comparisons, summary tables and listening study results. |
+| `outputs/figures/` | Figures and charts produced during analysis. |
+| `outputs/demo/` | Audio generated interactively through the Streamlit application. |
+| `outputs/provenance/` | Model, configuration and execution information supporting reproducibility. |
+
+The data, checkpoint and output directories are populated when their corresponding notebooks or application functions are executed.
+
+### Data and output availability
+
+Reference recordings, model weights and large audio outputs are excluded from GitHub due to file size and copyright restrictions. Users can supply their own authorised recordings and reproduce the experimental workflow by running the notebooks in sequence.
+
+Processed audio, trained adapters, evaluation results and figures are generated during execution. The original permitted project files and experimental outputs are supplied separately to the supervisor.
 
 ## Installation
 
@@ -113,7 +157,9 @@ Run each notebook from top to bottom with the selected kernel.
 | 07 | [Prepare listening study](notebooks/07_prepare_listening_study.ipynb) | Select nine matched listening pairs without using evaluation scores. |
 | 08 | [Analyse listener feedback](notebooks/08_analyse_listener_feedback.ipynb) | Summarise submitted ratings after collection closes. |
 
-**Collect listening responses through Streamlit between notebooks 07 and 08.** Shut down completed notebook kernels to release memory. Summary tables are saved in `outputs/analysis/` and plots in `outputs/figures/`.
+Use the existing authorised listening study responses when reproducing Notebook 08. Any new data collection must follow applicable research ethics requirements.
+
+Summary tables are saved in `outputs/analysis/` and figures in `outputs/figures/`. Shut down completed notebook kernels to release memory.
 
 ## Streamlit app
 
